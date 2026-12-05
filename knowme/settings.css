@@ -25,3 +25,6 @@ header#header .header-background-solid, .header .header-background-solid { backg
   h3 { font-size: clamp(1.12rem, 4.5vw, 1.45rem) !important; line-height: 1.3 !important; }
   .sqs-button-element--primary, .sqs-block-button-element, .sqsp-primary-btn { max-width: 100% !important; white-space: normal !important; text-align: center !important; min-height: 44px; }
 }
+
+/* #block-66f0306304cfa906c32b */
+#block-66f0306304cfa906c32b { background-image: linear-gradient(90deg, #6366f1, #ec4899) !important; background-size: 100% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
