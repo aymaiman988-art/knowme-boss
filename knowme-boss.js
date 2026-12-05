@@ -1,5 +1,20 @@
 /*!
- * KNOWME BOSS - Complete Pro Edition for Squarespace 7.1 (v8)
+ * KNOWME BOSS - Complete Pro Edition for Squarespace 7.1 (v11)
+ * v11 NEW: (1) Floating Pill header ka mobile fix - chhoti screen par pill
+ * ki jagah/golai durust, logo-title katega nahi, aur sab se bari khami:
+ * mobile menu khulne par pill ka blur (backdrop-filter) menu ko band kar
+ * deta tha, ab menu khulte hi blur band ho jata hai aur menu poori screen
+ * par sahi khulta hai. (2) Plugin button/panel par naam ab ORYNE dikhega.
+ * v10 NEW: (1) Launcher ab SIRF asal Squarespace Editor ke andar dikhega -
+ * aam visitor ko, aur login hue client ko bhi, kabhi nazar nahi ayega.
+ * (2) Client Delivery Mode: customization mukammal hone par Panel > Header
+ * tab se Delivery CSS + Settings Backup copy karein, phir plugin/loader
+ * Footer se hata dein - design site par waisa hi rahega, lekin client ke
+ * paas plugin nahi hoga, changes ke liye use aap ke paas ana padega.
+ * v9 NEW: SAB SE ASAN TAREEQA - Panel ke neeche 'Final Code Copy Karo'
+ * button dabane se aap ki settings is code ke ANDAR shamil ho jati hain.
+ * Woh code Footer mein ek dafa paste karein, visitors ko foran naya design
+ * milega. Na GitHub, na token, na Custom CSS, na CDN ka intezar.
  * v8 NEW: Direct Publish (bina copy-paste) - Panel se ek click par settings
  * GitHub par publish hoti hain, aur visitors ki site CDN se khud updated
  * settings load karke styling apply kar deti hai. Squarespace ke Custom CSS
@@ -418,16 +433,33 @@
       var bCol = nav.headerBorderColor || "#e2e8f0";
 
       if (nav.headerStyle === "floating") {
+        var mRad = Math.min(Number(nav.headerRadius) || 999, 28);
         out.push([
-          "/* Header Style: Floating Pill */",
-          "header#header, .header { position: fixed !important; top: " + mrg + "px !important; left: " + mrg + "px !important; right: " + mrg + "px !important; width: auto !important; border-radius: " + rad + "px !important; background: " + bgRgba + " !important; backdrop-filter: blur(" + blurPx + "px) !important; -webkit-backdrop-filter: blur(" + blurPx + "px) !important; box-shadow: 0 12px 34px rgba(15,23,42,0.12) !important; border: 1px solid " + bCol + " !important; z-index: 999 !important; }",
-          "header#header .header-background-solid, .header .header-background-solid { background: transparent !important; }"
+          "/* Header Style: Floating Pill (v11 mobile fix) */",
+          "header#header, .header { position: fixed !important; top: " + mrg + "px !important; left: " + mrg + "px !important; right: " + mrg + "px !important; width: auto !important; max-width: calc(100vw - " + (mrg * 2) + "px) !important; box-sizing: border-box !important; overflow: visible !important; border-radius: " + rad + "px !important; background: " + bgRgba + " !important; backdrop-filter: blur(" + blurPx + "px) !important; -webkit-backdrop-filter: blur(" + blurPx + "px) !important; box-shadow: 0 12px 34px rgba(15,23,42,0.12) !important; border: 1px solid " + bCol + " !important; z-index: 999 !important; }",
+          "header#header .header-background-solid, .header .header-background-solid { background: transparent !important; }",
+          "header#header .header-inner, .header .header-inner { box-sizing: border-box !important; max-width: 100% !important; }",
+          "header#header .header-title-nav-wrapper, .header .header-title-nav-wrapper { min-width: 0 !important; flex: 1 1 auto !important; }",
+          "header#header .header-title, .header .header-title { min-width: 0 !important; flex-shrink: 1 !important; }",
+          "header#header .header-title-text, .header .header-title-text { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }",
+          "header#header .header-burger, .header .header-burger, header#header .header-actions, .header .header-actions { flex-shrink: 0 !important; }",
+          "/* Mobile Menu Fix: menu khulte hi pill ka blur band, warna blur menu ko pill ke andar qaid kar deta tha */",
+          "header#header .header-menu, .header .header-menu { z-index: 1002 !important; }",
+          "header#header.header--menu-open, .header.header--menu-open { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; filter: none !important; border-radius: 0 !important; }",
+          "header#header.header--menu-open .header-menu, .header.header--menu-open .header-menu { position: fixed !important; inset: 0 !important; }",
+          "@media (max-width: 1024px) {",
+          "  header#header, .header { top: 10px !important; left: 10px !important; right: 10px !important; max-width: calc(100vw - 20px) !important; border-radius: " + mRad + "px !important; }",
+          "  header#header .header-inner, .header .header-inner { padding-left: 14px !important; padding-right: 14px !important; }",
+          "  header#header .header-title-logo img, .header .header-title-logo img { max-height: 34px !important; width: auto !important; max-width: 150px !important; object-fit: contain !important; }",
+          "}"
         ].join("\n"));
       } else if (nav.headerStyle === "glass") {
         out.push([
           "/* Header Style: Glassmorphism */",
           "header#header, .header { background: " + bgRgba + " !important; backdrop-filter: blur(" + blurPx + "px) !important; -webkit-backdrop-filter: blur(" + blurPx + "px) !important; border-bottom: 1px solid rgba(255,255,255,0.45) !important; }",
-          "header#header .header-background-solid, .header .header-background-solid { background: transparent !important; }"
+          "header#header .header-background-solid, .header .header-background-solid { background: transparent !important; }",
+          "header#header.header--menu-open, .header.header--menu-open { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; filter: none !important; }",
+          "header#header.header--menu-open .header-menu, .header.header--menu-open .header-menu { position: fixed !important; inset: 0 !important; z-index: 1002 !important; }"
         ].join("\n"));
       } else if (nav.headerStyle === "border") {
         out.push([
@@ -1037,14 +1069,20 @@
   }
 
   function isEditorOrAdmin() {
+    /* v10: SAKHT check - launcher sirf ASAL Editor ke andar dikhe.
+       Pehle wala check har iframe aur har login hue Squarespace account ko
+       editor samajh leta tha, is liye client/visitor ko bhi button dikhta tha. */
     var b = document.body;
     var h = document.documentElement;
-    var inFrame = false;
-    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
-    if (inFrame) return true;
     if (b && (b.classList.contains("sqs-edit-mode") || b.classList.contains("sqs-edit-mode-active") || b.classList.contains("sqs-is-page-editing"))) return true;
     if (h && (h.classList.contains("sqs-edit-mode") || h.classList.contains("sqs-edit-mode-active"))) return true;
-    return !!(window.Static && window.Static.SQUARESPACE_CONTEXT && window.Static.SQUARESPACE_CONTEXT.authenticatedAccount);
+    var ref = "";
+    try { ref = document.referrer || ""; } catch (e) {}
+    if (ref.indexOf("/config") !== -1) return true;
+    var inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    if (inFrame && ref.indexOf("squarespace.com") !== -1) return true;
+    return false;
   }
 
   function classifyElement(el) {
@@ -1191,6 +1229,16 @@
     }
 
     var data = defaultData();
+    /* ---- v9: code ke andar wali (embedded) settings pehle lagao ---- */
+    if (typeof window.KNOWMEBOSS_EMBEDDED === "object" && window.KNOWMEBOSS_EMBEDDED) {
+      var embDef = defaultData();
+      data.primaryBtn = Object.assign(embDef.primaryBtn, window.KNOWMEBOSS_EMBEDDED.primaryBtn || {});
+      data.nav = Object.assign(embDef.nav, window.KNOWMEBOSS_EMBEDDED.nav || {});
+      data.marquee = Object.assign(embDef.marquee, window.KNOWMEBOSS_EMBEDDED.marquee || {});
+      data.reviewsWidget = Object.assign(defaultReviewsConfig(), window.KNOWMEBOSS_EMBEDDED.reviewsWidget || {});
+      data.tabsWidget = Object.assign(defaultTabsConfig(), window.KNOWMEBOSS_EMBEDDED.tabsWidget || {});
+      data.elements = window.KNOWMEBOSS_EMBEDDED.elements || {};
+    }
     try {
       var saved = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "null");
       if (saved && typeof saved === "object") {
@@ -1302,13 +1350,13 @@
     var launcher = document.createElement("button");
     launcher.type = "button";
     launcher.className = "spk-launcher";
-    launcher.innerHTML = '<span class="spk-bolt">&#9889;</span><span>KNOWME BOSS</span>';
+    launcher.innerHTML = '<span class="spk-bolt">&#9889;</span><span>ORYNE</span>';
 
     var panel = document.createElement("aside");
     panel.className = "spk-panel";
     panel.innerHTML = [
       '<div class="spk-head">',
-      '  <div class="spk-brand"><span class="spk-bolt">&#9889;</span><span>KNOWME BOSS</span></div>',
+      '  <div class="spk-brand"><span class="spk-bolt">&#9889;</span><span>ORYNE</span></div>',
       '  <div class="spk-head-btns">',
       '    <button type="button" class="spk-sm is-on" data-spk-pick>Pick: ON</button>',
       '    <button type="button" class="spk-sm" data-spk-close>Close</button>',
@@ -1325,8 +1373,9 @@
       '</div>',
       '<div class="spk-body" data-spk-body></div>',
       '<div class="spk-foot">',
+      '  <button type="button" class="spk-primary" style="background:linear-gradient(135deg,#16a34a,#0ea5e9);" data-spk-fullcode>Final Code Copy Karo \u2014 Footer Ke Liye (Sab Se Asan)</button>',
       '  <button type="button" class="spk-primary" data-spk-copy>Copy Global CSS for Squarespace</button>',
-      '  <p class="spk-note">Custom Blocks work standalone even without Footer Code</p>',
+      '  <p class="spk-note">Asan tareeqa: design ke baad Final Code wala button dabayein, Footer mein purana code hata kar naya paste kar dein \u2014 visitors ko foran naya design milega, Custom CSS ki zaroorat nahi.</p>',
       '</div>'
     ].join("");
 
@@ -2472,6 +2521,15 @@
           '  <div class="spk-field" style="margin-top:8px;"><label>CDN Link (sirf EK dafa code ki PUBLISHED_SETTINGS_URL line mein dalna hai)</label><input type="text" readonly data-pub-cdn value="' + pubCdn.replace(/"/g, "&quot;") + '" /></div>',
           '</div>',
 
+          '<div class="spk-sec">Client Delivery \u2014 Plugin Hatayein, Design Baqee (v10)</div>',
+          '<div class="spk-box" style="background:#f0fdf4;border-color:#bbf7d0;">',
+          '  <p style="font-size:11px;color:#475569;margin:0 0 9px;line-height:1.55;">Customization mukammal ho jaye to: <strong>1)</strong> Settings Backup copy karke apne paas mehfooz rakhein, <strong>2)</strong> Delivery CSS copy karke Squarespace ke <strong>Custom CSS</strong> mein paste karein, <strong>3)</strong> Footer se plugin/loader hata dein. Design waisa hi rahega, lekin client ke paas plugin nahi hoga \u2014 changes ke liye use aap ke paas ana padega. Dobara kaam karna ho to plugin phir lagayein aur backup wali settings se wohi design wapas aa jayega.</p>',
+          '  <button type="button" class="spk-primary" style="margin-bottom:6px;" data-del-settings>1) Settings Backup Copy Karein (Apne Liye)</button>',
+          '  <button type="button" class="spk-primary" style="margin-bottom:6px;" data-del-css>2) Delivery CSS Copy Karein (Custom CSS Ke Liye)</button>',
+          '  <button type="button" class="spk-primary" data-del-marquee>Logo Slider Ka HTML Copy Karein (Agar Slider Lagaya Tha)</button>',
+          '  <div data-del-status style="font-size:11px;margin-top:7px;line-height:1.5;color:#475569;">Note: Gradient, Glow, Hover, Shadow, Glass, Header aur Section Background \u2014 sab CSS se chalega. Sirf Logo Slider JS se banta hai, is liye us ka HTML neeche wale button se alag copy karke Code Block mein rakhna hai.</div>',
+          '</div>',
+
           '<div class="spk-sec">Export Global CSS (Purana Tareeqa)</div>',
           '<textarea class="spk-textarea" readonly></textarea>',
           '<button type="button" class="spk-clear" data-spk-reset-all>Reset All Settings</button>'
@@ -2529,6 +2587,36 @@
               st.style.color = "#dc2626";
             });
         });
+        var delStatus = bodyEl.querySelector("[data-del-status]");
+        function delCopy(text, storeKey, okMsg, btn) {
+          window[storeKey] = text;
+          var done = function () { if (delStatus) { delStatus.textContent = okMsg; delStatus.style.color = "#16a34a"; } };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(done);
+          else done();
+        }
+        var delCssBtn = bodyEl.querySelector("[data-del-css]");
+        if (delCssBtn) delCssBtn.addEventListener("click", function () {
+          var css = "/* ============ KNOWME BOSS DELIVERY CSS (START) ============ */\n" + compileAllCss(data) + "\n/* ============ KNOWME BOSS DELIVERY CSS (END) ============ */";
+          delCopy(css, "KNOWMEBOSS_DELIVERY_CSS", "Delivery CSS copy ho gaya! Ab Squarespace ke Custom CSS mein paste karein (agar pehle wali KNOWME BOSS CSS ho to START/END ke darmiyan wala purana hisa hata kar naya rakhein), phir Footer se plugin/loader hata dein.", delCssBtn);
+        });
+        var delSetBtn = bodyEl.querySelector("[data-del-settings]");
+        if (delSetBtn) delSetBtn.addEventListener("click", function () {
+          delCopy(JSON.stringify(data, null, 2), "KNOWMEBOSS_SETTINGS_BACKUP", "Settings backup copy ho gaya! Ise apne paas kisi file mein save karke mehfooz rakhein \u2014 dobara plugin lagane par yehi settings kaam ayengi.", delSetBtn);
+        });
+        var delMqBtn = bodyEl.querySelector("[data-del-marquee]");
+        if (delMqBtn) delMqBtn.addEventListener("click", function () {
+          var mq = data.marquee || {};
+          if (!mq.enabled || !mq.items || !mq.items.length) {
+            if (delStatus) { delStatus.textContent = "Logo Slider on nahi hai, is liye HTML ki zaroorat nahi."; delStatus.style.color = "#dc2626"; }
+            return;
+          }
+          var groupInner = mq.items.map(function (it) {
+            if (it.type === "image" && it.value) return '<span class="spk-mq-item"><img class="spk-mq-img" src="' + escapeHtml(it.value) + '" alt="logo" /></span>';
+            return '<span class="spk-mq-item"><span class="spk-mq-txt">' + escapeHtml(it.value) + '</span></span>';
+          }).join("");
+          var mqHtml = '<section class="spk-mq-section"><div class="spk-mq-track"><div class="spk-mq-group">' + groupInner + '</div><div class="spk-mq-group" aria-hidden="true">' + groupInner + '</div></div></section>';
+          delCopy(mqHtml, "KNOWMEBOSS_MARQUEE_HTML", "Slider ka HTML copy ho gaya! Jahan slider chahiye wahan Code Block bana kar ye paste karein (Delivery CSS Custom CSS mein hona zaroori hai, usi se slider chalega).", delMqBtn);
+        });
       }
     }
 
@@ -2563,6 +2651,43 @@
       tb.addEventListener("click", function () {
         setTab(tb.dataset.spkTab);
       });
+    });
+
+    var fullBtn = panel.querySelector("[data-spk-fullcode]");
+    if (fullBtn) fullBtn.addEventListener("click", function () {
+      var finishFull = function (codeText) {
+        var embJson = JSON.stringify(data).replace(/<\/script>/gi, "<\\/script>");
+        var full = "<script>window.KNOWMEBOSS_EMBEDDED = " + embJson + ";</" + "script>\n<script>" + codeText + "\n</" + "script>";
+        window.KNOWMEBOSS_LAST_CODE = full;
+        var doneTxt = "Copied! Ab Footer mein purana code hata kar Paste kar dein";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).then(function () {
+            fullBtn.textContent = doneTxt;
+            setTimeout(function () { fullBtn.textContent = "Final Code Copy Karo \u2014 Footer Ke Liye (Sab Se Asan)"; }, 3000);
+          }).catch(function () { fullBtn.textContent = "Copy fail \u2014 dobara try karein"; });
+        } else {
+          fullBtn.textContent = doneTxt;
+          setTimeout(function () { fullBtn.textContent = "Final Code Copy Karo \u2014 Footer Ke Liye (Sab Se Asan)"; }, 3000);
+        }
+      };
+      var ownText = "";
+      var allScripts = document.querySelectorAll("script");
+      for (var si = 0; si < allScripts.length; si++) {
+        var stxt = allScripts[si].textContent || "";
+        if (stxt.indexOf("KNOWME BOSS - Complete Pro Edition") !== -1) { ownText = stxt; break; }
+      }
+      if (ownText) { finishFull(ownText); return; }
+      var extSrc = "";
+      for (var ei = 0; ei < allScripts.length; ei++) {
+        var esrc = allScripts[ei].getAttribute("src") || "";
+        if (esrc.indexOf("knowme-boss") !== -1) { extSrc = esrc; break; }
+      }
+      if (extSrc && typeof window.fetch === "function") {
+        fullBtn.textContent = "Code tayyar ho raha hai...";
+        window.fetch(extSrc).then(function (r) { return r.text(); }).then(finishFull).catch(function () { fullBtn.textContent = "Code na mila \u2014 GitHub Publish wala tareeqa use karein"; });
+      } else {
+        fullBtn.textContent = "Code na mila \u2014 GitHub Publish wala tareeqa use karein";
+      }
     });
 
     copyBtn.addEventListener("click", function () {
