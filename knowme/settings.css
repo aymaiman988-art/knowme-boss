@@ -1,17 +1,3 @@
-/* Header Style: Floating Pill */
-header#header, .header { position: fixed !important; top: 16px !important; left: 16px !important; right: 16px !important; width: auto !important; border-radius: 999px !important; background: rgba(18, 17, 17, 0.29) !important; backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important; box-shadow: 0 12px 34px rgba(15,23,42,0.12) !important; border: 1px solid #e2e8f0 !important; z-index: 999 !important; }
-header#header .header-background-solid, .header .header-background-solid { background: transparent !important; }
-
-/* Top Navigation: Single Line + Clean Mobile Switch */
-.header-nav-list, .sqsp-demo-nav { flex-wrap: nowrap !important; white-space: nowrap !important; }
-.header-nav-item, .header-nav-item > a, .sqsp-nav-link { white-space: nowrap !important; flex-shrink: 0 !important; }
-@media (max-width: 900px) {
-  .header-nav, .header-display-desktop .header-nav { display: none !important; }
-  .header-burger { display: flex !important; }
-  .sqsp-demo-nav { display: none !important; }
-  .sqsp-demo-burger { display: inline-flex !important; }
-}
-
 /* Auto Mobile Responsive */
 @media (max-width: 767px) {
   html, body, #siteWrapper, #page { overflow-x: clip !important; max-width: 100% !important; }
@@ -26,5 +12,7 @@ header#header .header-background-solid, .header .header-background-solid { backg
   .sqs-button-element--primary, .sqs-block-button-element, .sqsp-primary-btn { max-width: 100% !important; white-space: normal !important; text-align: center !important; min-height: 44px; }
 }
 
-/* #block-66f0306304cfa906c32b */
-#block-66f0306304cfa906c32b { background-image: linear-gradient(90deg, #6366f1, #ec4899) !important; background-size: 100% 100% !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+@keyframes spkFlowLR{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* #block-d2efd1aad8d54d4b63c6 */
+#block-d2efd1aad8d54d4b63c6 { background-image: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b, #6366f1) !important; background-size: 250% 250% !important; animation: spkFlowLR 4s ease infinite !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
